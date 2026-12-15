@@ -5,6 +5,7 @@ import { SiteShell, type Section } from "../components/site-shell";
 import ScrambleIn from "../components/scramble-in";
 import ButtonShuffle from "../components/button-shuffle";
 import DesignCard from "../components/design-card";
+import NorraCaseStudy, { norraDescription } from "../components/norra-case-study";
 import styles from "../components/resume.module.css";
 
 const services = [
@@ -81,6 +82,7 @@ export default function HomePage() {
             </DesignCard>
           ))}
         </section>
+        <NorraCaseStudy onOpen={() => setPanel({ id: "norra", name: "Norra", description: norraDescription, icon: "", tags: [{ label: "Product Design", width: 109 }] })} />
       </div>
 
       <dialog id="detail-panel" ref={dialogRef} className={styles.dialog} aria-labelledby="panel-title" onCancel={() => setPanel(null)} onClick={(event) => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setPanel(null); } }}>
@@ -92,7 +94,7 @@ export default function HomePage() {
                 <ScrambleIn as="p" className={styles.panelEyebrow} text={panel.tags.map((tag) => tag.label).join(" · ")} />
                 <ScrambleIn as="h2" id="panel-title" text={panel.name} />
                 <ScrambleIn as="p" className={styles.panelBody} text={panel.description} />
-                <img className={styles.panelIcon} src={`/figma/${panel.icon}`} width="32" height="32" alt="" />
+                {panel.icon && <img className={styles.panelIcon} src={`/figma/${panel.icon}`} width="32" height="32" alt="" />}
               </>
             ) : panel === "About" ? (
               <>

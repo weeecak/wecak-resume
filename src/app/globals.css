@@ -8,6 +8,8 @@
   --color-card: #ffffff;
   --color-border: #bcac9f;
   --color-secondary: #717171;
+  --color-action: #283618;
+  --color-action-border: #1f2913;
   --font-sans: var(--font-raleway), Arial, sans-serif;
   --font-heading: var(--font-raleway), Arial, sans-serif;
   --container-shell: 72.25rem;

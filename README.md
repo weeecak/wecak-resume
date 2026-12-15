@@ -35,7 +35,7 @@ npm start
 - `public/media/`: gambar hero WebP lossless dengan hash konten untuk cache browser.
 - `src/components/use-effects-ready.ts`: menjadwalkan pemuatan efek setelah konten awal mendapat kesempatan tampil.
 
-Work dan Selected Work menuju tiga kartu dari revisi terbaru Figma: UI clarity, onboarding, dan search. Masing-masing memakai teks, ikon asli 32px, serta badge kategorinya sendiri. Ukuran desktop 372 × 234px, jarak 20px, dan latar putih transparan. Badge kategori berupa label statis sesuai desain; pada layar sempit badge membungkus agar tidak terpotong. Efek Glass Figma diwujudkan menggunakan backdrop blur dan garis sorot CSS. Notes, Fun, dan About menggunakan panel sederhana; desain halaman lengkapnya belum tersedia pada frame acuan. Contact Me sengaja tanpa tautan maupun aksi sesuai permintaan pemilik.
+Work dan Selected Work menuju tiga kartu dari revisi terbaru Figma dengan tema UI clarity, onboarding, dan search. Masing-masing memakai teks, ikon asli 32px, serta badge kategorinya sendiri. Ukuran desktop 372 × 192px, jarak 20px, dan latar putih transparan. Pada mobile kartu dapat digeser horizontal dan kategori tambahan diringkas menjadi badge +1. Efek Glass Figma diwujudkan menggunakan backdrop blur dan garis sorot CSS. Notes, Fun, dan About menggunakan panel sederhana. Contact Me sengaja tanpa tautan maupun aksi sesuai permintaan pemilik.
 
 Frame mobile Figma baru berisi header. Navbar kapsul terbaru diadaptasi untuk mobile dengan logo dan ikon menu asli; konten utama diadaptasi dari desktop agar tetap terbaca pada layar kecil.
 
@@ -46,6 +46,10 @@ Latar hero menggunakan [React Bits Dither](https://reactbits.dev/backgrounds/dit
 [Homepage desktop — Figma](https://www.figma.com/design/FEUYMTjdy7PqGF3QnbF0ia/?node-id=71-2)
 
 [Header mobile — Figma](https://www.figma.com/design/FEUYMTjdy7PqGF3QnbF0ia/?node-id=77-49)
+
+Revisi homepage terbaru mengacu pada [frame desktop lengkap](https://www.figma.com/design/FEUYMTjdy7PqGF3QnbF0ia/?node-id=188-447). Tombol utama memakai Zaitun Green/700 `#283618` dengan border `#1f2913`. Pada 1440px, card highlight dimulai di y=642 dan section Norra di y=874. Norra berisi tiga panel 372 × 372px, judul 44/52px, dan divider di bawahnya. Pada mobile, panel Norra disusun vertikal karena frame mobile yang tersedia belum memuat section ini.
+
+`norra-case-study.tsx` menggunakan empat gambar asli yang nama dan dimensinya cocok dengan layer Figma. File JPEG disalin tanpa pengubahan, diberi hash konten, dan dimuat dengan lazy loading. Total gambar baru 169.502 byte. Teks lorem ipsum dipertahankan sesuai desain dan tombol View Details membuka panel detail lokal. Ikon `shape-20` dan dua ikon metadata masih menunggu ekspor asli. Ruang 48px untuk ikon utama sudah disediakan, tanpa menggambar ulang atau menggantinya dengan ikon lain. Konektor Figma mencapai batas paket Starter dan browser menolak unduhan pratinjau aset.
 
 ## Optimasi pemuatan
 
