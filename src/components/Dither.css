@@ -1,0 +1,19 @@
+.dither-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dither-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the authored Figma background visible when WebGL2 is unavailable. */
+.dither-container[data-webgl-fallback='true'] .dither-canvas {
+  display: none;
+}

@@ -1,0 +1,116 @@
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 234px;
+}
+
+/* Adapted from https://animata.design/docs/card/case-study-card. */
+.study {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  perspective: 1000px;
+}
+
+.backplate {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(40 21 6 / 4%), 0 4px 8px -2px rgb(40 21 6 / 5%), 0 16px 32px -12px rgb(40 21 6 / 12%);
+}
+
+.cover {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--color-surface);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 500ms ease-out;
+}
+
+.slip {
+  position: absolute;
+  z-index: 1;
+  right: -16px;
+  bottom: 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 56px;
+  height: 176px;
+  padding: 12px 6px 0 0;
+  border-radius: 0 16px 16px 0;
+  background: #bc6c25;
+  color: var(--color-primary);
+  box-shadow: 0 8px 20px -8px rgb(40 21 6 / 35%);
+  transform: translateX(-40px);
+  backface-visibility: hidden;
+  transition: transform 300ms ease-in-out;
+}
+
+.slipLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.arrow { transform: rotate(90deg); }
+.card:focus-within { z-index: 1; }
+.study:focus-visible .cover { transform: rotateY(-30deg); }
+.study:focus-visible .slip { transform: translateX(0) rotate(4deg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { z-index: 1; }
+  .study:hover .cover { transform: rotateY(-30deg); }
+  .study:hover .slip { transform: translateX(0) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study .cover, .study .slip { transition: none; }
+  .study:hover .cover, .study:focus-visible .cover { transform: none; }
+  .study:hover .slip, .study:focus-visible .slip { transform: translateX(0); }
+}
+
+/* Keep the Figma card geometry while the original component owns the light layers. */
+.surface:global(.spotlight-card) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+  width: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: var(--spotlight-card-surface);
+  box-shadow: var(--spotlight-card-shadow);
+  backdrop-filter: blur(37px);
+}
+
+@media (max-width: 1100px) {
+  .card { min-height: 190px; }
+  .slip { height: 142px; }
+}
+
+@media (max-width: 600px) {
+  .card { min-height: 192px; }
+  .surface:global(.spotlight-card) { gap: 16px; padding: 16px 24px; }
+  .slip { display: none; }
+  .study:hover .cover, .study:focus-visible .cover { transform: none; }
+}

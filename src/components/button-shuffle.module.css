@@ -1,0 +1,28 @@
+.text {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+  white-space: pre;
+  line-height: inherit;
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+/* Keep one unchanged line in the layout while the visual letters animate. */
+.label {
+  pointer-events: none;
+}
+
+.text:has(:global(.shuffle-parent.is-ready)) .label { opacity: 0; }
+.animation :global(.shuffle-parent:not(.is-ready)) { visibility: hidden; }
+
+.animation {
+  position: absolute;
+  inset: 0 -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: inherit;
+}
