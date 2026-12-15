@@ -14,7 +14,7 @@
 }
 
 @layer base {
-  html { color-scheme: light; scroll-behavior: smooth; }
+  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--color-surface); color: var(--color-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { font: inherit; cursor: pointer; }
