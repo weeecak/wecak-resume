@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
+  devIndicators: { position: 'top-right' },
   async headers() {
     return [{
       // Files in /media include a content hash, so updates get a new URL.

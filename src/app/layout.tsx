@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 const raleway = localFont({
-  src: "./fonts/raleway-latin.woff2",
-  weight: "100 900",
+  src: [
+    { path: "./fonts/raleway-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/raleway-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   display: "swap",
   variable: "--font-raleway",
-  preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "wecak — Digital Product & Visual Craft",
-  description: "Less friction. Better rhythm. I design web and mobile apps built on clean component logic, sharp typography, and zero unnecessary noise.",
+  metadataBase: new URL("https://wecak.com"),
+  title: { default: "Wicaksono — UI/UX Designer · wecak", template: "%s · wecak" },
+  description: "Wicaksono — UI/UX Designer based in Jakarta. SIPALA project and myBCA design exploration.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en" className={raleway.variable}>
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en" className={raleway.variable}><body><SiteShell>{children}</SiteShell></body></html>;
 }
