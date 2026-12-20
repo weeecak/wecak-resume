@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { MobileCaseNav } from "./mobile-case-nav";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { links } from "@/lib/portfolio";
@@ -53,6 +54,7 @@ export function CaseStudyLayout({ sections, children }: {
 }) {
   return (
     <div className={styles.caseLayout}>
+      <MobileCaseNav sections={sections} />
       <nav className={styles.caseNav} aria-label="In this case study">
         {sections.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
       </nav>

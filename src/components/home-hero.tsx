@@ -6,7 +6,6 @@ import styles from "./home-hero.module.css";
 
 const Dither = dynamic(() => import("./Dither"), { ssr: false });
 const ShapeBlur = dynamic(() => import("./ShapeBlur"), { ssr: false });
-const Noise = dynamic(() => import("./Noise"), { ssr: false });
 const portraitSrc = "/media/hero-portrait.331d25b5.webp";
 
 export default function HomeHeroBackdrop() {
@@ -46,7 +45,6 @@ export default function HomeHeroBackdrop() {
           maxFps={30}
         />}
       </div>
-      {effectsReady && <Noise className={styles.portraitNoise} opacity={0.15} fps={15} />}
     </div>
     <div className={styles.fade} />
   </div>;

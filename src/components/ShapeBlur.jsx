@@ -180,8 +180,7 @@ void main() {
     cover *= 1.0 + 0.6 * max(reach - 0.5, 0.0) / max(uThickness, 0.5);
   }
   cover = mix(cover, 0.85 + 0.15 * (1.0 - exp((0.85 - cover) / 0.15)), step(0.85, cover));
-  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-  cover = clamp(cover + grain / 255.0, 0.0, 1.0);
+  cover = clamp(cover, 0.0, 1.0);
   float alpha = max(max(cover.r, cover.g), cover.b);
   outColor = vec4(uColor * cover + (alpha - cover) * uBackdrop, alpha);
 }`;

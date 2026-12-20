@@ -66,3 +66,14 @@ Build produksi webpack sebelum dan sesudah optimasi menunjukkan JavaScript yang 
 ## Interaksi Case Study Card
 
 Ketiga kartu memakai interaksi [Animata Case Study Card](https://animata.design/docs/card/case-study-card.md), diadaptasi dari registry resmi tanpa dependensi tambahan. Cover berputar -30° dari sisi kiri dengan perspective 1000px selama 500ms; tab View details bergeser keluar dan berputar 4° selama 300ms. Geometri kartu, isi, ikon, Scramble In, dan konfigurasi Spotlight tetap dipakai. Tab memakai warna #bc6c25. Seluruh kartu dapat diklik atau diaktifkan dengan Enter untuk membuka panel berisi judul, deskripsi, kategori, dan ikon yang sudah tersedia. Escape menutup panel. Hover hanya aktif untuk pointer presisi; reduced motion meniadakan putaran cover dan transisi.
+
+## CMS lokal
+
+Jalankan `npm run dev` lalu buka [Content Studio](http://127.0.0.1:3000/studio).
+
+- Saat pertama dibuka, buat akun **Super Admin** dengan username dan kata sandi pribadi. Studio akan meminta login pada kunjungan berikutnya ketika sesi berakhir atau setelah sign out.
+- **Accounts** memberi Super Admin akses membuat akun, menetapkan peran, menonaktifkan akun, dan mereset kata sandi. Akun tambahan harus mengganti kata sandi sementara saat pertama masuk. Super Admin mengubah kata sandinya sendiri melalui **My account**.
+- **Editor** membuat draft dan mengirimkannya untuk peninjauan. **Publisher** dan **Super Admin** bisa menerbitkan, memindahkan entri kembali ke draft, serta mengarsipkan dan memulihkan entri. Preview tersedia setelah entri disimpan.
+- **Media** menampilkan gambar yang masih terpasang di entri. **Activity** memberi Super Admin riwayat terbaru atas perubahan akun dan konten.
+- Gambar bisa diunggah sebagai cover atau di dalam section. Gunakan JPG, PNG, atau WebP hingga 5 MB per gambar dan 16 MB total per simpan. Kartu koleksi memakai rasio 4:3.
+- Konten dan gambar tersimpan di `.portfolio-cms/` pada folder proyek. Salin folder itu jika ingin membuat cadangan. Studio dan kontennya dilayani dalam mode development melalui localhost. SIPALA dan myBCA yang sudah ada tetap berupa halaman bawaan situs dan ditautkan di daftar CMS.

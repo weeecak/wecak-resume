@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { SiteShell } from "@/components/site-shell";
+import { publishedEntries } from "@/lib/studio/store";
 import "./globals.css";
 
 const raleway = localFont({
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   description: "Wicaksono — UI/UX Designer based in Jakarta. SIPALA project and myBCA design exploration.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" className={raleway.variable}><body><SiteShell>{children}</SiteShell></body></html>;
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const showNotes = (await publishedEntries("notes")).length > 0;
+  return <html lang="en" className={raleway.variable}><body><SiteShell showNotes={showNotes}>{children}</SiteShell></body></html>;
 }

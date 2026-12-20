@@ -14,7 +14,7 @@ const navigation = [
   { name: "About", href: "/about" },
 ];
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, showNotes }: { children: ReactNode; showNotes: boolean }) {
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const menuOpen = menuPath === pathname;
@@ -31,6 +31,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
     document.addEventListener("pointerdown", closeOnOutsidePress);
     return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
   }, [menuOpen]);
+
+  if (pathname === "/studio" || pathname.startsWith("/studio/")) return children;
+  const items = showNotes ? [...navigation.slice(0, 2), { name: "Notes", href: "/notes" }, navigation[2]] : navigation;
 
   return (
     <div className={styles.site}>
@@ -59,7 +62,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Button asChild variant={pathname === "/" ? "secondary" : "ghost"} className={styles.navHome}>
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setMenuPath(null)}>Home</Link>
           </Button>
-          {navigation.map(item => {
+          {items.map(item => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return <Button asChild key={item.name} variant={active ? "secondary" : "ghost"}>
               <Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuPath(null)}>{item.name}</Link>
