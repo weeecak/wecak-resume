@@ -1,14 +1,93 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { BackLink, Contact } from "@/components/portfolio";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BackLink, CaseStudyLayout, Contact } from "@/components/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { links } from "@/lib/portfolio";
 import styles from "@/components/portfolio.module.css";
+
 export const metadata: Metadata = { title: "myBCA — Login exploration" };
+
+const sections = [
+  { id: "overview", name: "Overview" },
+  { id: "challenge", name: "Challenge" },
+  { id: "decisions", name: "Decisions" },
+  { id: "solution", name: "Solution" },
+  { id: "reflection", name: "Next steps" },
+];
+
+const originalScreen = "/portfolio/mybca/detail.webp";
+const redesign = "/portfolio/mybca/cover.webp";
+
 export default function MybcaPage() {
-  return <><div className={styles.caseHeading}><BackLink href="/fun">Back to Fun</BackLink><div className={styles.tags}><Badge variant="outline">Personal exploration</Badge><Badge variant="outline">Digital banking</Badge></div><h1>myBCA<span>Login redesign</span></h1><p>Exploring one-handed access to login-page shortcuts.</p></div>
-    <div className={styles.experimentLayout}><figure className={styles.experimentCover}><Image src="/portfolio/mybca/cover.webp" alt="Wicak’s personal myBCA login redesign with shortcuts and a QRIS scanning button" width={1600} height={2000} priority sizes="(max-width: 700px) 92vw, 46vw" /></figure><div className={styles.experimentNotes}><h2>Proposed changes</h2><p>The redesign started from using banking shortcuts while commuting, waiting in line, and topping up Flazz.</p><div className={styles.decision}><h3>Shortcut placement</h3><p>Move frequent actions within thumb reach.</p></div><div className={styles.decision}><h3>Touch targets</h3><p>Enlarge tap targets.</p></div><div className={styles.decision}><h3>Consistent language</h3><p>Use Indonesian feature labels consistently.</p></div><p className={styles.smallText}>Usability results are not published.</p><Button asChild variant="outline"><a href={links.mybca} target="_blank" rel="noreferrer">View on Dribbble <ArrowUpRight data-icon="inline-end" aria-hidden="true" /></a></Button></div></div>
-    <section className={styles.section}><div className={styles.sectionHeading}><div><h2>Problem statement</h2></div></div><figure className={styles.researchFigure}><Image src="/portfolio/mybca/detail.webp" alt="Original material describing one-handed use and three improvement ideas for myBCA" width={1600} height={2000} sizes="(max-width: 700px) 92vw, 65vw" /></figure></section><Contact /></>;
+  return (
+    <>
+      <div className={styles.caseHeading}>
+        <BackLink href="/fun">Back to Fun</BackLink>
+        <div className={styles.tags}>
+          <Badge variant="outline">Personal exploration</Badge>
+          <Badge variant="outline">Digital banking</Badge>
+        </div>
+        <h1>myBCA<span>Login redesign</span></h1>
+        <p>Exploring one-handed access to banking shortcuts.</p>
+        <dl className={styles.caseFacts}>
+          <div><dt>My role</dt><dd>UI/UX Designer</dd></div>
+          <div><dt>Scope</dt><dd>Login screen</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+          <div><dt>Documentation</dt><dd><a href={links.mybca} target="_blank" rel="noreferrer">View on Dribbble ↗</a></dd></div>
+        </dl>
+      </div>
+
+      <CaseStudyLayout sections={sections}>
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>I started this redesign from my own experience using myBCA on the go, from commuting and waiting in line to topping up Flazz.</p>
+        </section>
+
+        <section id="challenge">
+          <h2>Using shortcuts with one hand</h2>
+          <p>The login screen already offered shortcuts, but I found some hard to reach or tap while holding my phone in one hand.</p>
+          <a className={styles.casePortrait} href={originalScreen} target="_blank" rel="noreferrer" aria-label="Open the full-size original myBCA screen and design brief">
+            <figure className={styles.articleImage}>
+              <Image src={originalScreen} alt="Original myBCA login screen with four compact shortcuts, alongside the redesign brief" width={1600} height={2000} sizes="(max-width: 560px) calc(100vw - 32px), 520px" />
+              <figcaption>Original login screen and brief · Open full size ↗</figcaption>
+            </figure>
+          </a>
+        </section>
+
+        <section id="decisions">
+          <h2>Design decisions</h2>
+          <h3>Shortcut placement</h3>
+          <p>Move frequent actions closer to where the thumb naturally rests.</p>
+          <h3>Touch targets</h3>
+          <p>Give key actions larger tap areas, including a dedicated row for scanning QRIS.</p>
+          <h3>Consistent language</h3>
+          <p>Use Indonesian labels consistently, including Pindai QRIS and Tanpa Kartu.</p>
+        </section>
+
+        <section id="solution">
+          <h2>Redesigned login screen</h2>
+          <p>The proposal groups the shortcuts in one panel above Masuk. Pindai QRIS has its own full-width button below the shortcut row.</p>
+          <a className={styles.casePortrait} href={redesign} target="_blank" rel="noreferrer" aria-label="Open the full-size myBCA redesign">
+            <figure className={styles.articleImage}>
+              <Image src={redesign} alt="Redesigned myBCA login screen with four shortcuts and a wide Pindai QRIS button above Masuk" width={1600} height={2000} sizes="(max-width: 560px) calc(100vw - 32px), 520px" />
+              <figcaption>Proposed login screen · Open full size ↗</figcaption>
+            </figure>
+          </a>
+        </section>
+
+        <section id="reflection">
+          <h2>Next steps</h2>
+          <p>Test whether users can find and tap Pindai QRIS and Flazz with one hand. Usability results have not been published.</p>
+        </section>
+      </CaseStudyLayout>
+
+      <div className={styles.nextProject}>
+        <p className={styles.eyebrow}>Selected work</p>
+        <Link href="/work/sipala">SIPALA <em>Employee services app</em><ArrowRight aria-hidden="true" /></Link>
+      </div>
+      <Contact />
+    </>
+  );
 }

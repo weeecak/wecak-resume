@@ -36,16 +36,29 @@ export function ExplorationFeature() {
   return <article className={styles.exploration}>
     <div className={styles.explorationCopy}>
       <p className={styles.eyebrow}>Personal redesign</p>
-      <h3>myBCA<br /><em>Login redesign</em></h3>
+      <h3>myBCA <em>Login redesign</em></h3>
       <p>Exploring one-handed access to banking shortcuts.</p>
-      <Button asChild variant="outline"><Link href="/fun/mybca">View exploration <ArrowUpRight data-icon="inline-end" aria-hidden="true" /></Link></Button>
     </div>
-    <Link href="/fun/mybca" className={styles.explorationImage} aria-label="View myBCA redesign"><Image src="/portfolio/mybca/cover.webp" alt="Wicak’s myBCA login redesign" width={1600} height={2000} sizes="(max-width: 700px) 92vw, 45vw" /></Link>
+    <Button asChild variant="outline"><Link href="/fun/mybca">View exploration <ArrowUpRight data-icon="inline-end" aria-hidden="true" /></Link></Button>
   </article>;
 }
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <Link className={styles.back} href={href}><ArrowRight aria-hidden="true" />{children}</Link>;
+}
+
+export function CaseStudyLayout({ sections, children }: {
+  sections: ReadonlyArray<{ id: string; name: string }>;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={styles.caseLayout}>
+      <nav className={styles.caseNav} aria-label="In this case study">
+        {sections.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
+      </nav>
+      <article className={styles.caseArticle}>{children}</article>
+    </div>
+  );
 }
 
 export function PageIntro({ label, title, italic, description }: {

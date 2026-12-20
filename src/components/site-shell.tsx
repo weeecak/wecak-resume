@@ -10,7 +10,6 @@ import styles from "./portfolio.module.css";
 
 const navigation = [
   { name: "Work", href: "/work" },
-  { name: "Notes", href: "/notes" },
   { name: "Fun", href: "/fun" },
   { name: "About", href: "/about" },
 ];
@@ -57,6 +56,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
         <nav id="main-navigation" aria-label="Main navigation" className={cn(styles.nav, menuOpen && styles.navOpen)}>
+          <Button asChild variant={pathname === "/" ? "secondary" : "ghost"} className={styles.navHome}>
+            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setMenuPath(null)}>Home</Link>
+          </Button>
           {navigation.map(item => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return <Button asChild key={item.name} variant={active ? "secondary" : "ghost"}>
